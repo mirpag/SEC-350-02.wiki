@@ -1,12 +1,4 @@
-# VYOS
-
-### Changing the default password
-```
-configure
-set system login user [username] authentication plaintext-password [password]
-commit
-save
-```
+# VYOS - Week 1
 
 ### Setting the Hostname
 ```
@@ -66,3 +58,12 @@ save
 ```
 
 *You can see the rule with the command `show nat source rule 10`
+
+# VYOS - Week 2
+### Changing the default password
+```
+configure
+set system login user [username] authentication plaintext-password [password]
+commit
+save
+```
