@@ -1,5 +1,13 @@
 # VYOS
 
+### Changing the default password
+```
+configure
+set system login user [username] authentication plaintext-password [password]
+commit
+save
+```
+
 ### Setting the Hostname
 ```
 configure
