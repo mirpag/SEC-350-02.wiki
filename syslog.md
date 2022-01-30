@@ -38,3 +38,32 @@ On web01, use the local logger utility to send a syslog message
 
 ![image](https://user-images.githubusercontent.com/70721251/151056462-3844a48f-ff41-4c0c-b918-c4fdac8835f9.png)
 
+# Week 2 
+### Address how to log authpriv messages
+💡Having all of our remote logs stuffed into log01's  /var/log/messages or /var/log/secure is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. We are going to store logs in a directory hierarchy in order to provide this organization.
+
+### Augment your rsyslog documentation to cover the new drop in file configuration
+![image](https://user-images.githubusercontent.com/70721251/151718332-216f96ce-ec0c-4936-becf-caefd84d6861.png)
+
+on log01
+
+```
+wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+1) systemctl restart rsyslog
+3) ls -lR --color /var/log/remote-syslog/
+4) cat /var/log/remote-syslog/web01-miranda/2022.02.30.SEC350.log
+```
+
+on web01
+`2) logger -t SEC350 Testing web01->log01 custom rsyslog configuration`
+
+###  Changes to the web01 client to forward authentication events
+Edit /etc/rsyslog.d/sec350.conf
+
+```
+user_notice @172.16.50.5
+authpriv.* @172.16.50.5
+```
+
+Restart rsyslog
+`systemctl restart rsyslog`
