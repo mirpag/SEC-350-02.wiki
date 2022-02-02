@@ -4,4 +4,4 @@ Welcome to the SEC-350-02 wiki!
     * [VYOS](https://www.github.com/mirpag/SEC-350-02/wiki/VYOS)
     * [syslog](https://www.github.com/mirpag/SEC-350-02/wiki/syslog)
 * [Lab 2.1 Syslog Organization on log01](https://www.github.com/mirpag/SEC-350-02/wiki/Lab2.1)
-
+* [Lab 2.2 Graylog](https://www.github.com/mirpag/SEC-350-02/wiki/Lab2.2)
