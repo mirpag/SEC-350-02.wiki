@@ -8,3 +8,4 @@ Welcome to the SEC-350-02 wiki!
 * Lab 3.1 Standardizing on Timezone
     * [Time Settings](https://www.github.com/mirpag/SEC-350-02/wiki/Time-Settings)
 * [Lab 3.2 Segmentation](https://www.github.com/mirpag/SEC-350-02/wiki/Lab3.2)
+* [Lab 4.1 RIP to the Rescue](https://www.github.com/mirpag/SEC-350-02/wiki/Lab4.1)
