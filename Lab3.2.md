@@ -84,3 +84,48 @@ dns servers 172.16.200.2
 
 Now restart the network with `sudo systemctl restart network` and confirm the address change with `ifconfig`
 
+## fw-mgmt NAT and DNS setup
+Now log01 has been moved, but it doesn't have any outside connectivity and can't ping any other addresses. To fix this NAT ad DNS are setup on fw-mgmt.
+
+Below are the commands run on fw-mgmt for setting up NAT
+```
+configure
+set nat source rule 10 description "NAT MGMT to LAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.200.0/28
+set nat source rule 10 translation address masquerade
+commit 
+save
+show-name-server
+```
+
+Below are the commands run on fw-mgmt for setting up DNS
+```
+configure
+set service dns forwarding listen-address 172.16.200.2
+set service dns forwarding allow-from 172.16.200.0/28
+set service dns forwarding system
+commit
+save
+dns-forwarding
+```
+Now log01 has outside connectivity
+
+## Static route to log01
+log01 has outside connectivity, but other machine's such as web01 won't be able to ping it because it is part of the mgmt network but the machines don't know how to get there. So on fw01 another static route was added using the following commands
+```
+config
+set protocols static route 172.16.200.0/28 next-hop 172.16.150.3
+fw-static-route
+```
+
+This will allow web01 to ping log01 with its new IP
+
+## Logging
+With a successful ping, this means logging should be in order. When you log onto wks01 in graylog, the message should show
+
+## mgmt01 setup
+* First mgmt01 was connected to the MGMT interface
+* A local administrator account was created with lusrmgr.msc
+* Then the IP addresses were set
+* The hostname was changed
