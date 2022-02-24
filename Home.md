@@ -12,3 +12,4 @@ Welcome to the SEC-350-02 wiki!
 * [Lab 4.2 Network Firewalls 1](https://www.github.com/mirpag/SEC-350-02/wiki/Lab4.2)
 * [Lab 5.1 Logging Firewall Traffic](https://www.github.com/mirpag/SEC-350-02/wiki/Lab5.1)
 * [Lab 5.2 Windows Logging](https://www.github.com/mirpag/SEC-350-02/wiki/Lab5.2)
+* [Lab 6.1 Port Forwarding and Jump Boxes](https://www.github.com/mirpag/SEC-350-02/wiki/Lab6.1)
