@@ -31,6 +31,7 @@ set zone-policy zone MGMT interface eth1
 
 ## WAN and DMZ
 Observe and repeat the following commands.  In the illustration below, we have created firewalls for WAN to DMZ and DMZ to WAN, we are going to lock them down with a default drop directive, and we will log violations of the firewall rules.  We have also assigned firewalls to the respective direction of communication between zones.
+
 ```
 set firewall name WAN-to-DMZ default-action drop
 set firewall name WAN-to-DMZ enable-default-log
@@ -39,12 +40,13 @@ set firewall name DMZ-to-WAN enable-default-log
 ```
 
 **Zone policy**
+
 ```
 set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
 commit
 save
-``
+```
 
 *A curl on rw01 to web01 should fail at this point*
 
