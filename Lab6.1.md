@@ -69,3 +69,37 @@ Now, you should be able to ssh to web01 and jump from mgmt
 
 ### Passwordless account
 ![image](https://user-images.githubusercontent.com/70721251/155572216-dbcdbb0d-2835-404f-bbe2-5fdc2518ce45.png)
+
+When moving over the public key from rw01 to jump, I needed to open putty sessions on mgmt for both boxes. Then, copy and paste over. 
+
+## Port Forward TCP/22 -> Jump
+```
+set nat destination rule 20 description SSH-> jump
+set nat destination rule 20 port 22
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+```
+Make sure to also add a WAN-to-DMZ rule to allow ssh to jump
+
+![image](https://user-images.githubusercontent.com/70721251/156438140-3ee85ce0-8123-4dd4-ae6b-9829b9f2bb5e.png)
+
+To allow ssh from rw01, you need to get rid of the known_hosts file. After doing so, ssh will work
+![image](https://user-images.githubusercontent.com/70721251/156437849-dc0aad18-0654-482a-b7e3-3b240cf0c71a.png)
+
+## Sending authentication events to Graylog
+On jump, add the following file to /etc/rsyslog.d:
+
+![image](https://user-images.githubusercontent.com/70721251/156443541-64014fc2-08f3-42fc-b83b-5c4194664804.png)
+
+Make sure you don't have any extra spaces or characters.
+
+Now, ssh into a fake account. This will fail and generate a log. Then, ssh into your passwordless account. 
+
+![image](https://user-images.githubusercontent.com/70721251/156441420-6800d822-e169-40a2-9165-4dcd1a2e6125.png)
+
+![image](https://user-images.githubusercontent.com/70721251/156443449-56108fd3-6ed5-4f0a-a7a3-b0fbb95d38ba.png)
+
+# Difficulties
+Creating a passwordless account where the public key is the only form of authentication was the biggest issue. I had trouble figuring out how to send my public key over to jump. I ended up opening up putty sessions on mgmt for rw01 and jump, and copy & pasting the public key over.
