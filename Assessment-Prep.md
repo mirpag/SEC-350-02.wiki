@@ -87,7 +87,7 @@ systemctl status nginx
 
 Your server should be active and running. 
 
-[STOPPED WORKING HERE DURING CLASS. USING THIS GUIDE https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04]
+[STOPPED WORKING HERE DURING CLASS.]
 
 
 ## Ubuntu DHCP Server
