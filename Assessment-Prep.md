@@ -53,15 +53,62 @@ For the assessment, you will be given a 3 zone network to configure that consist
 *Practiced on jump*
 
 **Step 0 - make sure jump can actually connect to the web**
-
+```
 set firewall name DMZ-to-WAN rule 20 action accept
-set firewall name WAN-to-DMZ rule 20 description "allow jump to connect to the web"
-set firewall name WAN-to-DMZ rule 20 source address 172.16.50.4
+set firewall name DMZ-to-WAN rule 20 description "allow nginx01 to connect to the web"
+set firewall name DMZ-to-WAN rule 20 source address 172.16.50.5
+```
+
+**Step 0.1 - LAN-to-DMZ**
+```
+set firewall name LAN-to-DMZ default-action-drop
+set firewall name LAN-to-DMZ enable-default-log
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 description "allow LAN access to nginx01"
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 10 destination port 80
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 description "allow mgmt access to nginx01"
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 20 destination port 22
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+set firewall name LAN-to-DMZ rule 20 source address 172.16.200.11
+set firewall name LAN-to-DMZ rule 30 action accept
+set firewall name LAN-to-DMZ rule 30 description "allow ping from nginx to log01"
+set firewall name LAN-to-DMZ rule 30 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 30 protocol icmp
+set firewall name LAN-to-DMZ rule 30 source address 172.16.200.10
+```
+
+**Step 0.2 - IP and hostname changes**
+
+`/etc/netplan/00-installer-config/yaml`
+
+![image](https://user-images.githubusercontent.com/70721251/156936876-5bcfb560-31c8-4c14-94e8-929c435c2f4b.png)
+
+`sudo netplan apply`
+
+Now, go to `/etc/cloud/cloud.cfg` and change `preserve_hostname` to `true`
+
+Change `/etc/hosts` as well to reflect the new hostname
+
+![image](https://user-images.githubusercontent.com/70721251/156937020-502aa7e7-82a6-429e-a0fe-58c920b2c521.png)
+
+`sudo hostnamectl set-hostname nginx01-miranda`
+
+Make sure to create a named admin user
+
+```
+sudo adduser miranda-adm
+sudo usermod -aG sudo miranda-adm
+sudo usermod -aG adm miranda-adm
+```
 
 **Step 1 - Installing Nginx**
 ```
 sudo apt update
-sudo apt install nginx
+sudo apt install nginx -Y
 ```
 
 **Step 2 – Adjusting the Firewall**
@@ -82,16 +129,25 @@ sudo ufw status
 
 **Step 3 – Checking your Web Server**
 ```
-systemctl status nginx
+sudo systemctl status nginx
+sudo vi /var/www/html/index.html
+sudo systemctl restart nginx
 ```
 
 Your server should be active and running. 
 
-[STOPPED WORKING HERE DURING CLASS.]
+![image](https://user-images.githubusercontent.com/70721251/156937163-e4de7b29-c65e-45b5-8d96-005cb31a0a66.png)
 
+Make sure this is being logged by sending user, auth, and authpriv log auth to log01/graylog
+
+![image](https://user-images.githubusercontent.com/70721251/156937821-bc0e9e15-a460-4681-ae0d-513d692e4d90.png)
+
+`sudo systemctl restart syslog` if needed
 
 ## Ubuntu DHCP Server
 You can also practice this on jump, just move it to LAN, change the IP to something else and see if you can get wks01 to use dhcp services for IP, Netmask, Gateway and DNS settings.  Make sure to reset wks01 to static.  Research how to configure the DHCP server to log to local syslog and then adjust your local rsyslog configuration to send DHCP lease information to graylog on UDP/1514.
+
+Change the network adapter to LAN.
 
 
 ## Traveler is a Windows System
