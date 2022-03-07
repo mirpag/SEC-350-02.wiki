@@ -168,8 +168,10 @@ In command prompt, run the `ssh-keygen -b 4096` command.
 When prompted for the file where you would like to save the key, press enter so it stays in the default location. Keep default values, and add a passphrase if you so choose. 
 
 The keys are stored in this location by default:
+
 ```
 C:\Users\WINUSER/.ssh/id_rsa.pub
+```
 
 **Step 3 - Copy your public key to your clipboard**
 
