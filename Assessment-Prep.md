@@ -8,10 +8,6 @@ Several systems in your current environment will be removed the day before the a
 
 Between now and then you should rehearse, backup any relevant configurations you might need and organize your notes (perhaps build a playbook), and labs that will assist you during the assessment.
 
-* You are on your own for the assessment ... open notes and internet, just no open neighbor.  This is really a test of your notes.
-* You will be getting new VM's.
-* Don't be late, as you will likely need the full time.
-
 ## Assessment Description
 For the assessment, you will be given a 3 zone network to configure that consists of:
 1. traveler.  A WAN based road warrior user running Windows 10. (this replaces the linux rw01)
@@ -48,6 +44,9 @@ For the assessment, you will be given a 3 zone network to configure that consist
 * Check every VM's network settings to make sure they are on the correct segment.
 * Don't forget to look at /var/log/messages to debug firewall issues.
 * Do not try to use the default gateway address 10.0.17.2 as your WAN interface IP address as this will cause problems for other students and might be embarrassing.
+
+## Rebuild firewall
+[FW01 Build Demo](https://github.com/mirpag/SEC-350-02/wiki/fw01-Build-Demo)
 
 ## Nginx Web Server
 *Practiced on jump*
