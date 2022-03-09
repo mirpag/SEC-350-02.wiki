@@ -148,6 +148,71 @@ You can also practice this on jump, just move it to LAN, change the IP to someth
 
 Change the network adapter to LAN.
 
+Begin by changing the IP address. This is done in the `/etc/netplan/00-installer-config.yaml` file
+
+![image](https://user-images.githubusercontent.com/70721251/157550757-ff70f904-90a6-4f32-a47e-6472a2f3da0f.png)
+
+Apply this with `sudo netplan apply`
+
+Change the hostname of the machine:
+
+![image](https://user-images.githubusercontent.com/70721251/157550931-2fb69821-9148-4e02-a3a2-f4a31c33852d.png)
+
+Change preserve_hostname to true in the cloud.cfg file
+
+![image](https://user-images.githubusercontent.com/70721251/157551012-b7912373-65fa-42f5-b15e-9429b4049c95.png)
+
+```
+sudo hostname set-hostname dhcp01-miranda
+```
+
+Make a named sudo user
+```
+sudo adduser miranda-adm
+sudo usermod -aG sudo miranda-adm
+sudo usermod -aG adm miranda-adm
+```
+
+**Install DHCP**
+
+```
+sudo apt install isc-dhcp-server -y
+```
+edit `/etc/dhcp/dhcp.conf`
+
+![image](https://user-images.githubusercontent.com/70721251/157543484-0e9148fd-ab16-400d-abb2-edb5c86f32b5.png)
+
+edit `/etc/default/isc-dhcp-server`
+
+![image](https://user-images.githubusercontent.com/70721251/157551691-b6ac950a-bc13-41be-9192-b29178675dc8.png)
+
+After dhcp is setup, test with wks01. Wks01's configuration looked like this before dhcp
+
+![image](https://user-images.githubusercontent.com/70721251/157551983-d0c9137e-446a-4849-88e9-2322d07d7ece.png)
+
+After switching the properties to automatically obtaining the ip address and dns server, run the following commands in cmd line:
+```
+ipconfig /release
+ipconfig /renew
+ipconfig /all
+```
+![image](https://user-images.githubusercontent.com/70721251/157552441-6e77aaf4-8919-4dd5-8eae-cfa0e6541641.png)
+
+Now, you just have to log this. In `/etc/dhcp/dhcp.conf`, add the following line:
+
+![image](https://user-images.githubusercontent.com/70721251/157543560-f7c87c79-f13e-430e-9a6b-c44dedfde718.png)
+
+In /etc/rsyslog.d/sec350.conf:
+![image](https://user-images.githubusercontent.com/70721251/157552835-03e9f3ac-fa8e-4ee5-bb9c-c0263dc60f1e.png)
+
+```
+sudo systemctl restart syslog
+```
+
+Run your `ipconfig` commands again for a new lease
+
+This should now show up in graylog. If not, check your ip configuration and mess with it
+![image](https://user-images.githubusercontent.com/70721251/157550415-de33ab32-a769-44d3-8b7e-bcb1f2a3baf9.png)
 
 ## Traveler is a Windows System
 You should research how to create a keypair using powershell or putty and make sure you can adjust jumps authorized_keys file to use your new windows public key.
@@ -205,6 +270,4 @@ to save and load a backup config file
 Save backup_1
 Load /config/backup_1
 ```
-
-> 💣Preparation or lack thereof will be evident in the assessment results.  Please dedicate class time and at least an equal time before assessment on preparing your notes and researching requirements you aren't clear on.
 
