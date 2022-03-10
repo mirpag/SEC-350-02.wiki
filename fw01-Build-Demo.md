@@ -120,6 +120,9 @@ set firewall name DMZ-to-WAN rule 10 description 'allow web01 to connect to 123/
 set firewall name DMZ-to-WAN rule 10 destination port '123'
 set firewall name DMZ-to-WAN rule 10 protocol 'udp'
 set firewall name DMZ-to-WAN rule 10 source address '172.16.50.3'
+set firewall name DMZ-to-WAN rule 20 action accept
+set firewall name DMZ-to-WAN rule 20 description "allow nginx01 to connect to the web"
+set firewall name DMZ-to-WAN rule 20 source address 172.16.50.5
 ```
 
 ## DMZ-TO-LAN
