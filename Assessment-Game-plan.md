@@ -55,14 +55,14 @@
 1.  can ssh into jump
 1. cannot ssh into nginx
 
-* kernel level logging
-* rip eth2
-* static route to class gateway
+* kernel level logging -
+* rip eth2 -
+* static route to class gateway -
 * dns forwarding from lan, dmz and mgmt
-* listening on lan and dmz interfaces 
-* nat source rules (lan, dmz, mgmt) oubound int - eth0
-* lan - wan no established enable
-* six total firewalls
-* 3 zones (two firewalls each)
-* rsyslog config (auth, authpriv*)
-* ssh permissions (.ssh permisions should be 700, authorized key needs to be 600, needs to be owned by miranda-adm user)
+* listening on lan and dmz interfaces -
+* nat source rules (lan, dmz, mgmt) oubound int - eth0 -
+* lan - wan no established enable -
+* six total firewalls -
+* 3 zones (two firewalls each)-
+* rsyslog config (auth, authpriv*) -
+* ssh permissions (.ssh permisions should be 700, authorized key needs to be 600, needs to be owned by miranda-adm user) -
