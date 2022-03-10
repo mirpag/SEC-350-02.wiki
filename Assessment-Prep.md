@@ -163,7 +163,7 @@ Change preserve_hostname to true in the cloud.cfg file
 ![image](https://user-images.githubusercontent.com/70721251/157551012-b7912373-65fa-42f5-b15e-9429b4049c95.png)
 
 ```
-sudo hostname set-hostname dhcp01-miranda
+sudo hostnamectl set-hostname dhcp01-miranda
 ```
 
 Make a named sudo user
