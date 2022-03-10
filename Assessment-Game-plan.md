@@ -41,3 +41,28 @@
 * cd tech-journal/SEC350/assessment/prep/dhcp/
 * chmod +x dhcp-setup.sh
 * reboot
+
+
+***
+# Post assessment notes
+
+**WAN-TO-DMZ**
+1. WAN can get to nginx on tcp/80
+1. WAN can get to jump on tcp/22  
+
+**LAN-TO-DMZ**
+1. tcp/22 allowed to all hosts on DMZ from mgmt01.
+1.  can ssh into jump
+1. cannot ssh into nginx
+
+* kernel level logging
+* rip eth2
+* static route to class gateway
+* dns forwarding from lan, dmz and mgmt
+* listening on lan and dmz interfaces 
+* nat source rules (lan, dmz, mgmt) oubound int - eth0
+* lan - wan no established enable
+* six total firewalls
+* 3 zones (two firewalls each)
+* rsyslog config (auth, authpriv*)
+* ssh permissions (.ssh permisions should be 700, authorized key needs to be 600, needs to be owned by miranda-adm user)
