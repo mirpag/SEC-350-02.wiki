@@ -95,7 +95,7 @@ set firewall name WAN-to-DMZ enable-default-log
 
 set firewall name WAN-to-DMZ rule 10 action 'accept'
 set firewall name WAN-to-DMZ rule 10 description 'Allow WAN Access to nginx HTTP'
-set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'
+set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.5'
 set firewall name WAN-to-DMZ rule 10 destination port '80'
 set firewall name WAN-to-DMZ rule 10 protocol 'tcp'
 
