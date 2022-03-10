@@ -178,9 +178,9 @@ sudo usermod -aG adm miranda-adm
 ```
 sudo apt install isc-dhcp-server -y
 ```
-edit `/etc/dhcp/dhcp.conf`
+edit `/etc/dhcp/dhcpd.conf`
 
-![image](https://user-images.githubusercontent.com/70721251/157543484-0e9148fd-ab16-400d-abb2-edb5c86f32b5.png)
+![image](https://user-images.githubusercontent.com/70721251/157577688-2f3e07c4-5274-4e88-b57a-2615639c6ddd.png)
 
 edit `/etc/default/isc-dhcp-server`
 
