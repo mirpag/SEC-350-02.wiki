@@ -46,10 +46,6 @@
 ***
 # Post assessment notes
 
-**WAN-TO-DMZ**
-1. WAN can get to nginx on tcp/80
-1. WAN can get to jump on tcp/22  
-
 **LAN-TO-DMZ**
 1. tcp/22 allowed to all hosts on DMZ from mgmt01.
 1.  can ssh into jump
