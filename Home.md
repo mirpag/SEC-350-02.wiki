@@ -15,3 +15,4 @@ Welcome to the SEC-350-02 wiki!
 * [Lab 6.1 Port Forwarding and Jump Boxes](https://www.github.com/mirpag/SEC-350-02/wiki/Lab6.1)
 * [Assessment Prep](https://www.github.com/mirpag/SEC-350-02/wiki/Assessment-Prep)
 * [Lab 9.1 Remote Access](https://www.github.com/mirpag/SEC-350-02/wiki/Lab9.1)
+* [Lab 10.1 The Enterprise CA](https://www.github.com/mirpag/SEC-350-02/wiki/Lab10.1)
