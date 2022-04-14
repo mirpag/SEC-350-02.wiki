@@ -8,7 +8,7 @@
 
 ![image](https://user-images.githubusercontent.com/70721251/162226654-68bd4212-35eb-4a02-9e57-ba77095f291e.png)
 
-![image](https://user-images.githubusercontent.com/70721251/162226804-8166dff5-45dd-4e6d-9bc5-80a5712ccf92.png)
+![image](https://user-images.githubusercontent.com/70721251/163255538-e5abce59-c247-43b3-856d-9907f2e55aaf.png)
 
 * Change your system's host name, call it zeek-yourname
     * `sudo hostname zeek-miranda`
