@@ -41,3 +41,8 @@ Verify that ntp is working correctly using the command
 ```
 ntpq -p
 ```
+
+
+![image](https://user-images.githubusercontent.com/70721251/163413041-148a335b-6a3b-4fb5-ba76-f80c212f1889.png)
+
+![image](https://user-images.githubusercontent.com/70721251/163435616-5eb30430-a039-45cb-aac0-efc12417f026.png)
